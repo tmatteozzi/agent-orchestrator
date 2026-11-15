@@ -1,0 +1,42 @@
+databases:
+  - name: orchestrator-db
+    plan: free
+    databaseName: app
+    user: app
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: orchestrator-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: orchestrator-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false   # https://<tu-app>.vercel.app
+      - key: AI_PROVIDER
+        value: mock
+
+  - type: web
+    name: orchestrator-web
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start -- -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: API_URL
+        sync: false   # https://orchestrator-api.onrender.com

@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+:root {
+  /* Monochrome palette: pure neutrals only (no hue). */
+  --background: #f5f5f5;
+  --foreground: #171717;
+  --muted: #646464;
+  --accent: #171717;
+  --accent-foreground: #fafafa;
+  --glow: #a3a3a3;
+  /* Materials: semi-transparent fills used behind backdrop blur */
+  --material-thick: rgb(245 245 245 / 0.82);
+  --material-thin: rgb(255 255 255 / 0.62);
+  --hairline: rgb(0 0 0 / 0.08);
+  --card: #ffffff;
+  --dot: #d4d4d4;
+  /* Background beams gradient (neutral grays) */
+  --beam-from: #525252;
+  --beam-via: #737373;
+  --beam-to: #a3a3a3;
+  /* Flow-run edge gradient: the one intentional splash of color. */
+  --flow-1: #dc2626;
+  --flow-2: #9333ea;
+  --flow-3: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #f5f5f5;
+    --muted: #a3a3a3;
+    --accent: #f5f5f5;
+    --accent-foreground: #0a0a0a;
+    --glow: #525252;
+    --material-thick: rgb(23 23 23 / 0.82);
+    --material-thin: rgb(38 38 38 / 0.6);
+    --hairline: rgb(255 255 255 / 0.1);
+    --card: #171717;
+    --dot: #333333;
+    --beam-from: #d4d4d4;
+    --beam-via: #a3a3a3;
+    --beam-to: #737373;
+    --flow-1: #f87171;
+    --flow-2: #c084fc;
+    --flow-3: #60a5fa;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #404040;
+    --hairline: rgb(0 0 0 / 0.4);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --muted: #d4d4d4;
+      --hairline: rgb(255 255 255 / 0.5);
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-hairline: var(--hairline);
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow-input:
+    0px 2px 3px -1px rgba(0, 0, 0, 0.1), 0px 1px 0px 0px rgba(0, 0, 0, 0.02),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.08);
+}
+
+/* No rubber-band bounce or scroll chaining at page level; <main> is the scroller. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Translucent materials (Apple-style). Heavier = structural chrome, thinner = interactive. */
+@utility material-thick {
+  background-color: var(--material-thick);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+@utility material-thin {
+  background-color: var(--material-thin);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Flow-run gradient accents (the one intentional splash of color). */
+@utility flow-gradient {
+  background-image: linear-gradient(90deg, var(--flow-1), var(--flow-2), var(--flow-3));
+}
+@utility flow-gradient-text {
+  background-image: linear-gradient(90deg, var(--flow-1), var(--flow-2), var(--flow-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Large display headings: tight leading, negative tracking */
+@utility text-display {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .material-thick,
+  .material-thin {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--card);
+  }
+}
+
+/* Dot grid backdrop (Aceternity "Background Dots Masked"). Hidden when the user
+   asks for more contrast so content always sits on a plain, solid surface. */
+@media (prefers-contrast: more) {
+  .dot-background {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* React Flow theming (monochrome, scoped to the dashboard canvas). The --xy-*
+   variables override the library's own light/dark defaults (colorMode="system"),
+   so every piece of chrome follows our tokens in both schemes. */
+.flow-canvas .react-flow {
+  background: transparent;
+  --xy-background-color: transparent;
+  --xy-edge-stroke: var(--muted);
+  --xy-edge-stroke-selected: var(--foreground);
+  --xy-edge-stroke-width: 1.5;
+  --xy-connectionline-stroke: var(--foreground);
+  --xy-connectionline-stroke-width: 1.5;
+  --xy-handle-background-color: var(--card);
+  --xy-handle-border-color: var(--hairline);
+  --xy-selection-background-color: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --xy-selection-border: 1px solid var(--hairline);
+  --xy-controls-button-background-color: transparent;
+  --xy-controls-button-background-color-hover: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-color-hover: var(--foreground);
+  --xy-controls-button-border-color: var(--hairline);
+  --xy-controls-box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px -4px rgb(0 0 0 / 0.12);
+  --xy-attribution-background-color: transparent;
+}
+.flow-canvas .react-flow__node {
+  outline: none;
+}
+.flow-canvas .react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--foreground) !important;
+}
+.flow-canvas .react-flow__attribution {
+  color: var(--muted);
+  font-size: 10px;
+}
+.flow-canvas .react-flow__attribution a {
+  color: inherit;
+}
+.flow-canvas .react-flow__nodesselection-rect,
+.flow-canvas .react-flow__selection {
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  border: 1px solid var(--hairline);
+}
+/* Selection tool active: arrow cursor instead of grab/grabbing on pane, box and nodes. */
+.flow-canvas.flow-canvas--select .react-flow__pane,
+.flow-canvas.flow-canvas--select .react-flow__pane.draggable,
+.flow-canvas.flow-canvas--select .react-flow__pane.dragging,
+.flow-canvas.flow-canvas--select .react-flow__pane.selection,
+.flow-canvas.flow-canvas--select .react-flow__selection,
+.flow-canvas.flow-canvas--select .react-flow__nodesselection-rect,
+.flow-canvas.flow-canvas--select .react-flow__node,
+.flow-canvas.flow-canvas--select .react-flow__node.draggable {
+  cursor: default;
+}
+/* Zoom controls: translucent floating pill (material-thin on the container). */
+.flow-controls .react-flow__controls-button {
+  width: 32px;
+  height: 32px;
+  transition:
+    background-color 100ms,
+    scale 100ms;
+}
+.flow-controls .react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+.flow-controls .react-flow__controls-button svg {
+  fill: currentColor;
+}
+.flow-controls .react-flow__controls-button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+.flow-controls .react-flow__controls-button:active {
+  scale: 0.97;
+}
+.flow-controls .react-flow__controls-button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-canvas .react-flow__edge.animated path {
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .flow-edge-colored {
+    stroke-width: 3.5px !important;
+  }
+}

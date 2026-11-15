@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd backend && .venv/bin/uvicorn app.main:app --reload --port 8000"],
+      "port": 8000
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd frontend && npm run dev"],
+      "port": 3000
+    },
+    {
+      "name": "backend-win",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "Set-Location backend; .\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000"],
+      "port": 8000
+    },
+    {
+      "name": "backend-win-mock",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "Set-Location backend; $env:AI_PROVIDER='mock'; .\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000"],
+      "port": 8000
+    },
+    {
+      "name": "frontend-win",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "Set-Location frontend; npm run dev"],
+      "port": 3000
+    }
+  ]
+}
