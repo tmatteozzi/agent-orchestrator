@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     DateTime,
     Float,
@@ -174,3 +175,76 @@ class ChatMessage(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
+
+
+class Run(Base):
+    """One orchestrator run: the evaluation record (thesis C1–C3).
+
+    Holds what the orchestrator planned (and whether the keyword fallback was used),
+    timings, final status and the model, so metrics never depend on chat text.
+    """
+
+    __tablename__ = "runs"
+    __table_args__ = (
+        CheckConstraint("status IN ('running','completed','error')", name="ck_runs_status"),
+        CheckConstraint(
+            "plan_source IS NULL OR plan_source IN ('model','reply','fallback','explicit','mock')",
+            name="ck_runs_plan_source",
+        ),
+        Index("ix_runs_orchestrator_id_started_at", "orchestrator_id", "started_at"),
+        Index("ix_runs_chat_id", "chat_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    orchestrator_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("orchestrators.id", ondelete="CASCADE"), nullable=False
+    )
+    chat_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("chats.id", ondelete="SET NULL")
+    )
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    # Task bank id and repetition (None for ordinary runs).
+    bank_task_id: Mapped[str | None] = mapped_column(String(32))
+    repetition: Mapped[int | None] = mapped_column(Integer)
+    # False = evaluation mode: the shared memory is not curated after the run.
+    persist_context: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    provider: Mapped[str] = mapped_column(String(16), nullable=False)
+    model: Mapped[str] = mapped_column(String(100), nullable=False)  # configured
+    model_reported: Mapped[str | None] = mapped_column(String(100))  # as the API reported it
+    # Fingerprints of the control variables: same hash = same team / same memory.
+    graph_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    context_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    # model: valid plan from the model; reply: the model answered without assigning;
+    # fallback: unusable model output, keyword routing; explicit: node_ids given; mock.
+    plan_source: Mapped[str | None] = mapped_column(String(16))
+    plan_reason: Mapped[str | None] = mapped_column(Text)
+    plan_raw: Mapped[str | None] = mapped_column(Text)
+    reply: Mapped[str | None] = mapped_column(Text)
+    summary: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="running")
+    error: Mapped[str | None] = mapped_column(Text)
+    # Human intervention after the task was submitted (follow-up, reformulation...).
+    intervention: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    planned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class RunNode(Base):
+    """A node the orchestrator assigned in a run, in execution order."""
+
+    __tablename__ = "run_nodes"
+
+    run_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("runs.id", ondelete="CASCADE"), primary_key=True
+    )
+    position: Mapped[int] = mapped_column(Integer, primary_key=True)
+    node_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    area: Mapped[str] = mapped_column(String(32), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    # Node it hangs from ("orchestrator" = area lead).
+    parent_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    task: Mapped[str | None] = mapped_column(Text)
+    output: Mapped[str | None] = mapped_column(Text)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

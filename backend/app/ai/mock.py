@@ -94,6 +94,7 @@ _AREA = re.compile(rf"^{AREA_TAG}\s*(\S+)", re.M)
 
 class MockProvider:
     name = "mock"
+    model_reported = "mock"
 
     def __init__(self, delay_scale: float = 1.0):
         self.delay_scale = delay_scale

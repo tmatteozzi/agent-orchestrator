@@ -31,6 +31,8 @@ class ProviderRefusal(ProviderError):
 
 class ChatProvider(Protocol):
     name: str
+    # Providers may also set `model_reported` (model id as the API reported it);
+    # callers read it with getattr(provider, "model_reported", None).
 
     def stream(self, *, system: str, messages: list[ChatTurn]) -> AsyncIterator[str]:
         """Yields text deltas. Implemented as an async generator."""

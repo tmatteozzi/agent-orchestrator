@@ -121,6 +121,37 @@ const NODE_MS = 300;
 // Fallback when a server action itself fails (lib/api is server-only).
 const CALL_ERROR = "Ocurrió un error, intentá de nuevo";
 
+// Scope limits of the workspace (same as the backend): up to 14 agents in a
+// two-level hierarchy (area leads under the orchestrator, specialists under a lead).
+const MAX_AGENTS = 14;
+const MAX_DEPTH = 2;
+const AGENTS_LIMIT_HINT = `El espacio de trabajo admite hasta ${MAX_AGENTS} agentes`;
+const DEPTH_LIMIT_HINT =
+  "La jerarquía admite dos niveles: líderes de área y sus especialistas";
+
+const agentCount = (nodes: Node[]) =>
+  nodes.filter((n) => n.type === "subdiscipline").length;
+
+/** Depth of the deepest node reachable from the orchestrator (edges either way). */
+function maxDepth(edges: { source: string; target: string }[]) {
+  const depth = new Map([["orchestrator", 0]]);
+  const queue = ["orchestrator"];
+  let max = 0;
+  while (queue.length) {
+    const cur = queue.shift()!;
+    for (const e of edges) {
+      const other =
+        e.source === cur ? e.target : e.target === cur ? e.source : null;
+      if (other === null || depth.has(other)) continue;
+      const d = depth.get(cur)! + 1;
+      depth.set(other, d);
+      max = Math.max(max, d);
+      queue.push(other);
+    }
+  }
+  return max;
+}
+
 function newNodeId(area: string) {
   const rand =
     typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -1063,6 +1094,10 @@ function Canvas() {
   const paste = useCallback(() => {
     const clip = clipboard.current;
     if (!clip) return false;
+    if (agentCount(live.current.nodes) + clip.nodes.length > MAX_AGENTS) {
+      setHint(AGENTS_LIMIT_HINT);
+      return true;
+    }
     clip.pastes += 1;
     const offset = 40 * clip.pastes;
     record();
@@ -1371,8 +1406,9 @@ function Canvas() {
     setChatOpen(true);
     pushEntry({ kind: "user", text: value });
 
-    // The backend runs the saved graph, so save it first.
-    const saved = await flushGraph();
+    // The backend runs the saved graph, so save it first; it also records the
+    // run against its chat, so wait for the chat to exist.
+    const [saved, chatId] = await Promise.all([flushGraph(), handle.ready]);
     starting.current = false;
     if (!saved) {
       setHint("No se pudo guardar el flujo, intentá de nuevo");
@@ -1411,6 +1447,7 @@ function Canvas() {
         },
         onFinish: setElapsed,
         message: value,
+        chatId,
         onError: setHint,
       },
     );
@@ -1446,7 +1483,12 @@ function Canvas() {
             targetHandle: c.sourceHandle,
           }
         : c;
-      if (addEdge(conn, es).length === es.length) return;
+      const next = addEdge(conn, es);
+      if (next.length === es.length) return;
+      if (maxDepth(next) > MAX_DEPTH) {
+        setHint(DEPTH_LIMIT_HINT);
+        return;
+      }
       record();
       setEdges((cur) => addEdge(conn, cur));
     },
@@ -1469,6 +1511,10 @@ function Canvas() {
     (area: string, position: { x: number; y: number }) => {
       const d = SUBDISCIPLINES.find((s) => s.id === area);
       if (!d) return;
+      if (agentCount(live.current.nodes) >= MAX_AGENTS) {
+        setHint(AGENTS_LIMIT_HINT);
+        return;
+      }
       const node: Node = {
         id: newNodeId(area),
         type: "subdiscipline",

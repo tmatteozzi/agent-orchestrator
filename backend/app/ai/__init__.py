@@ -21,8 +21,20 @@ __all__ = [
     "ProviderError",
     "ProviderRefusal",
     "complete",
+    "configured_model",
     "get_provider",
 ]
+
+
+def configured_model(name: str | None = None) -> str:
+    """Model id the settings ask for (what a run is configured to use)."""
+    name = name or settings.AI_PROVIDER
+    return {
+        "mock": "mock",
+        "claude": settings.ANTHROPIC_MODEL,
+        "google": settings.GOOGLE_MODEL,
+        "openai": settings.OPENAI_MODEL,
+    }.get(name, name)
 
 
 def get_provider(name: str | None = None) -> ChatProvider:

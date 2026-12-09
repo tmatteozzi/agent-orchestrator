@@ -1,18 +1,29 @@
 import asyncio
+import hashlib
 import json
 import logging
 import uuid
 from collections.abc import Sequence
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 from fastapi.responses import StreamingResponse
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.ai import ChatProvider, ChatTurn, ProviderError, complete, get_provider, prompts
+from app.ai import (
+    ChatProvider,
+    ChatTurn,
+    ProviderError,
+    complete,
+    configured_model,
+    get_provider,
+    prompts,
+)
 from app.ai import context as ctx
 from app.ai import planner
+from app.ai.builder import MAX_NODES as MAX_AGENTS
 from app.config import settings
 from app.db import get_db
 from app.deps import get_current_user
@@ -23,6 +34,8 @@ from app.models import (
     FlowNode,
     Orchestrator,
     OrgContext,
+    Run,
+    RunNode,
     Skill,
     User,
 )
@@ -45,6 +58,8 @@ router = APIRouter(prefix="/orchestrator", tags=["orchestrator"])
 MAX_SKILL_BYTES = 200 * 1024
 log = logging.getLogger(__name__)
 NODE_NOT_FOUND = HTTPException(404, "Nodo no encontrado")
+# Two-level hierarchy: area leads (depth 1) and their specialists (depth 2).
+MAX_DEPTH = 2
 
 
 def _get_or_create(db: Session, user: User) -> Orchestrator:
@@ -133,6 +148,22 @@ def _validate(body: GraphIn) -> None:
     for e in body.edges:
         if e.source not in known or e.target not in known:
             raise HTTPException(422, "Arista con nodo inexistente")
+    if sum(n.type == "subdiscipline" for n in body.nodes) > MAX_AGENTS:
+        raise HTTPException(422, f"El espacio de trabajo admite hasta {MAX_AGENTS} agentes")
+    # Depth from the orchestrator, edges in either direction (like `_reachable`).
+    depth = {"orchestrator": 0}
+    queue = ["orchestrator"]
+    while queue:
+        cur = queue.pop(0)
+        for e in body.edges:
+            other = e.target if e.source == cur else e.source if e.target == cur else None
+            if other is not None and other not in depth:
+                depth[other] = depth[cur] + 1
+                queue.append(other)
+    if any(d > MAX_DEPTH for d in depth.values()):
+        raise HTTPException(
+            422, "La jerarquía admite dos niveles: líderes de área y sus especialistas"
+        )
 
 
 def _fill(row: FlowNode, n: NodeIn, order: int) -> None:
@@ -430,20 +461,31 @@ async def _plan(
     turns: list[ChatTurn],
     message: str,
     context: str,
-) -> planner.Plan:
-    """The orchestrator decides who does what. Falls back to keyword routing when
-    the model's answer is unusable (provider errors still propagate)."""
+) -> tuple[planner.Plan, str, str | None]:
+    """The orchestrator decides who does what: (plan, source, raw model output).
+    Falls back to keyword routing when the model's answer is unusable (provider
+    errors still propagate). `source` is what Run.plan_source records."""
     if settings.AI_PROVIDER == "mock":
         await asyncio.sleep(getattr(provider, "plan_delay", 0))
-        return planner.keyword_plan(message, candidates)
+        return planner.keyword_plan(message, candidates), "mock", None
     text = await complete(
         provider, system=planner.planner_system(candidates, context), messages=turns
     )
     plan = planner.parse_plan(text, candidates)
     if plan is None:
         log.warning("Plan del orquestador inválido, uso ruteo por palabras clave: %r", text[:500])
-        return planner.keyword_plan(message, candidates)
-    return plan
+        return planner.keyword_plan(message, candidates), "fallback", text
+    return plan, "model" if plan.assignments else "reply", text
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _fingerprint(data: object) -> str:
+    return hashlib.sha256(
+        json.dumps(data, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).hexdigest()
 
 
 def _event(ev: dict) -> str:
@@ -469,6 +511,13 @@ def run(body: RunIn, user: User = Depends(get_current_user), db: Session = Depen
                 .order_by(ChatMessage.position)
             )
         )
+        # A new request in a chat that already ran means the user followed up on
+        # those runs (reformulation, correction...): they were not autonomous.
+        db.execute(
+            update(Run)
+            .where(Run.chat_id == chat.id, Run.intervention.is_(False))
+            .values(intervention=True)
+        )
     turns = _history(messages, body.message, settings.AI_HISTORY_LIMIT)
     skills: dict[str, list[tuple[str, str]]] = {}
     for s in db.scalars(
@@ -491,15 +540,49 @@ def run(body: RunIn, user: User = Depends(get_current_user), db: Session = Depen
     ]
     message = body.message
     chat_id = body.chat_id
+    persist = body.persist_context
+
+    # Evaluation record, written before streaming so even a failed run is counted.
+    record = Run(
+        orchestrator_id=orch.id,
+        chat_id=chat_id,
+        message=message,
+        bank_task_id=body.bank_task_id,
+        repetition=body.repetition,
+        persist_context=persist,
+        provider=settings.AI_PROVIDER,
+        model=configured_model(),
+        graph_hash=_fingerprint(
+            [[c.id, c.area, c.title, parents[c.id], c.skills] for c in candidates]
+        ),
+        context_hash=_fingerprint(sections),
+        status="running",
+        intervention=False,
+        started_at=_now(),
+    )
+    db.add(record)
+    db.commit()
+    run_id = record.id
 
     async def gen():
+        provider: ChatProvider | None = None
+
+        def close(status: str, error: str | None = None) -> None:
+            record.status = status
+            record.error = error
+            record.finished_at = _now()
+            if provider is not None:
+                record.model_reported = getattr(provider, "model_reported", None)
+            db.commit()
+
         try:
             provider = get_provider()
             if explicit is not None:
                 await asyncio.sleep(getattr(provider, "plan_delay", 0))
                 plan = planner.Plan([planner.Assignment(n.id, None) for n in explicit])
+                source, raw = "explicit", None
             else:
-                plan = await _plan(
+                plan, source, raw = await _plan(
                     provider, candidates, turns, message, ctx.prompt_block(sections)
                 )
             jobs = []
@@ -510,9 +593,29 @@ def run(body: RunIn, user: User = Depends(get_current_user), db: Session = Depen
                     area, title, skills.get(n.id, []), context=ctx.prompt_block(sections, area)
                 )
                 jobs.append((n.id, area, title, system, a.task))
+            record.plan_source = source
+            record.plan_reason = plan.reason or None
+            record.plan_raw = raw
+            record.reply = plan.reply
+            record.planned_at = _now()
+            rows = [
+                RunNode(
+                    run_id=run_id,
+                    position=i,
+                    node_id=node_id,
+                    area=area,
+                    title=title,
+                    parent_id=parents[node_id],
+                    task=task,
+                )
+                for i, (node_id, area, title, _, task) in enumerate(jobs)
+            ]
+            db.add_all(rows)
+            db.commit()
             yield _event(
                 {
                     "type": "plan",
+                    "run_id": str(run_id),
                     "nodes": [
                         {"id": i, "area": a, "title": t, "task": task}
                         for i, a, t, _, task in jobs
@@ -524,7 +627,9 @@ def run(body: RunIn, user: User = Depends(get_current_user), db: Session = Depen
             )
             results: list[tuple[str, str]] = []
             by_area: dict[str, list[tuple[str, str]]] = {}
-            for node_id, area, title, system, task in jobs:
+            for row, (node_id, area, title, system, task) in zip(rows, jobs):
+                row.started_at = _now()
+                db.commit()
                 yield _event({"type": "node_start", "node_id": node_id})
                 parts: list[str] = []
                 node_turns = planner.node_turns(turns, message, task, results)
@@ -532,6 +637,9 @@ def run(body: RunIn, user: User = Depends(get_current_user), db: Session = Depen
                     parts.append(delta)
                     yield _event({"type": "node_delta", "node_id": node_id, "text": delta})
                 text = "".join(parts)
+                row.output = text
+                row.finished_at = _now()
+                db.commit()
                 results.append((title, text))
                 if area in ctx.SECTIONS and text.strip():
                     by_area.setdefault(area, []).append((title, text))
@@ -553,11 +661,16 @@ def run(body: RunIn, user: User = Depends(get_current_user), db: Session = Depen
                     )
                 ).strip()
 
-            # The closing summary and the memory updates run in parallel.
-            curations = [
-                _curate(provider, key, sections.get(key, ""), message, res)
-                for key, res in [(ctx.ORG_KEY, []), *by_area.items()]
-            ]
+            # The closing summary and the memory updates run in parallel. In
+            # evaluation mode (persist_context=False) the memory is left as it was.
+            curations = (
+                [
+                    _curate(provider, key, sections.get(key, ""), message, res)
+                    for key, res in [(ctx.ORG_KEY, []), *by_area.items()]
+                ]
+                if persist
+                else []
+            )
             summary, *updates = await asyncio.gather(summarize(), *curations)
             changed = [(k, c) for k, c in updates if c is not None]
             if changed:
@@ -575,15 +688,28 @@ def run(body: RunIn, user: User = Depends(get_current_user), db: Session = Depen
                             "updated": [{"key": k, "title": ctx.title_of(k)} for k, _ in changed],
                         }
                     )
+            record.summary = summary
+            close("completed")
             yield _event({"type": "summary", "text": summary})
         except ProviderError as e:
+            close("error", str(e))
             yield _event({"type": "error", "message": str(e)})
         except Exception:
             log.exception("Error en /orchestrator/run")
+            db.rollback()
+            close("error", "Error inesperado (ver logs del servidor)")
             yield _event({"type": "error", "message": "Ocurrió un error, intentá de nuevo"})
+        finally:
+            # Client gone mid-stream (generator closed/cancelled): still record it.
+            if record.status == "running":
+                try:
+                    db.rollback()
+                    close("error", "Ejecución interrumpida")
+                except Exception:
+                    log.exception("No se pudo registrar el fin de la ejecución %s", run_id)
 
     return StreamingResponse(
         gen(),
         media_type="application/x-ndjson",
-        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no", "X-Run-Id": str(run_id)},
     )

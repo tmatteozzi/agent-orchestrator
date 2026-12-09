@@ -12,6 +12,8 @@ FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 class AnthropicProvider:
     name = "claude"
+    # Model id as the API reported it (set after each answer).
+    model_reported: str | None = None
 
     def __init__(self) -> None:
         kwargs = {"api_key": settings.ANTHROPIC_API_KEY} if settings.ANTHROPIC_API_KEY else {}
@@ -43,6 +45,8 @@ class AnthropicProvider:
                 async for text in stream.text_stream:
                     yield text
                 msg = await stream.get_final_message()
+                if isinstance(getattr(msg, "model", None), str):
+                    self.model_reported = msg.model
         except anthropic.RateLimitError as e:
             raise ProviderError(
                 "Se alcanzó el límite de uso del proveedor de IA, probá en un rato"

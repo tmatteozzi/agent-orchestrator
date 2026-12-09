@@ -6,7 +6,7 @@ from sqlalchemy import text
 
 from app.config import settings
 from app.db import engine
-from app.routers import auth, builder, chats, orchestrator
+from app.routers import auth, builder, chats, orchestrator, runs
 
 app = FastAPI(title="Auth API")
 
@@ -52,3 +52,4 @@ app.include_router(auth.router)
 app.include_router(builder.router)
 app.include_router(orchestrator.router)
 app.include_router(chats.router)
+app.include_router(runs.router)

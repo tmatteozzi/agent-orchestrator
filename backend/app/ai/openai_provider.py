@@ -10,6 +10,8 @@ from app.config import settings
 
 class OpenAIProvider:
     name = "openai"
+    # Model id as the API reported it (set while streaming).
+    model_reported: str | None = None
 
     def __init__(self) -> None:
         kwargs = {"api_key": settings.OPENAI_API_KEY} if settings.OPENAI_API_KEY else {}
@@ -31,6 +33,10 @@ class OpenAIProvider:
             async for event in events:
                 if event.type == "response.output_text.delta":
                     yield event.delta
+                elif event.type in ("response.created", "response.completed"):
+                    model = getattr(getattr(event, "response", None), "model", None)
+                    if isinstance(model, str) and model:
+                        self.model_reported = model
                 elif event.type in ("response.failed", "error"):
                     raise ProviderError("El proveedor de IA devolvió un error durante la respuesta")
         except openai.RateLimitError as e:

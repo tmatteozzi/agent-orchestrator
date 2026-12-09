@@ -165,6 +165,59 @@ class RunIn(BaseModel):
     message: Name = Field(max_length=20000)
     chat_id: uuid.UUID | None = None
     node_ids: list[str] | None = Field(default=None, max_length=50)
+    # Evaluation: False keeps the shared memory untouched, so every run of the task
+    # bank starts from the same context.
+    persist_context: bool = True
+    bank_task_id: str | None = Field(
+        default=None, min_length=1, max_length=32, pattern=r"^[A-Za-z0-9_.-]+$"
+    )
+    repetition: int | None = Field(default=None, ge=1, le=100)
+
+
+class RunNodeOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    position: int
+    node_id: str
+    area: str
+    title: str
+    parent_id: str
+    task: str | None
+    output: str | None
+    started_at: datetime | None
+    finished_at: datetime | None
+
+
+class RunOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    chat_id: uuid.UUID | None
+    message: str
+    bank_task_id: str | None
+    repetition: int | None
+    persist_context: bool
+    provider: str
+    model: str
+    model_reported: str | None
+    graph_hash: str
+    context_hash: str
+    plan_source: Literal["model", "reply", "fallback", "explicit", "mock"] | None
+    plan_reason: str | None
+    plan_raw: str | None
+    reply: str | None
+    summary: str | None
+    status: Literal["running", "completed", "error"]
+    error: str | None
+    intervention: bool
+    started_at: datetime
+    planned_at: datetime | None
+    finished_at: datetime | None
+    nodes: list[RunNodeOut] = Field(default_factory=list)
+
+
+class RunPatchIn(BaseModel):
+    intervention: bool
 
 
 # --- "Crear con IA" (orchestrator builder) ---

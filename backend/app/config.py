@@ -30,8 +30,8 @@ class Settings(BaseSettings):
     # ponytail: verify current model id before going live
     GOOGLE_MODEL: str = "gemini-2.5-pro"
     OPENAI_API_KEY: str | None = None
-    # ponytail: verify current model id before going live
-    OPENAI_MODEL: str = "gpt-5"
+    # Model fixed by the thesis hypothesis (H1); every run records the id the API reports.
+    OPENAI_MODEL: str = "gpt-6.1-terra"
 
     @field_validator("DATABASE_URL", mode="before")
     @classmethod

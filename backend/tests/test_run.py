@@ -71,6 +71,7 @@ def test_full_sequence(client):
     assert r.headers["content-type"].startswith("application/x-ndjson")
     assert r.headers["cache-control"] == "no-cache"
     evs = events(r)
+    assert evs[0].pop("run_id") == r.headers["x-run-id"]
     assert evs[0] == {
         "type": "plan",
         "nodes": [
