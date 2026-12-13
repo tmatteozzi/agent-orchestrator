@@ -1,0 +1,914 @@
+{
+  "nombre": "Banco de tareas v1 (Turnalia)",
+  "version": "1",
+  "contexto": {
+    "org": "- **Turnalia** es una startup ficticia, creada solo para esta evaluación (todos los datos son inventados).\n- Producto: aplicación web (SaaS) para agendar turnos y enviar recordatorios automáticos por WhatsApp y email. Incluye un panel para el profesional, una página pública de reservas y, desde este mes, el cobro de señas con Mercado Pago.\n- Clientes: consultorios médicos y odontológicos y centros de estética chicos (de 1 a 10 profesionales), casi todos en el AMBA. Todavía no hay clientes en Córdoba ni en el resto del país.\n- Los clientes cargan datos de sus pacientes (nombre, teléfono, email y, opcionalmente, el motivo de consulta): son datos de salud.\n- Etapa: pre-semilla, sin inversión externa. Equipo: 3 fundadores; 2 técnicos (CTO y desarrolladora full stack) y 1 CEO con perfil comercial que también atiende el soporte por WhatsApp. No hay empleados de negocio.\n- Planes: Plan Básico, ARS 18.000 por mes (1 profesional); Plan Equipo, ARS 45.000 por mes (hasta 5 profesionales). Prueba gratis de 14 días, sin tarjeta. No hay plan anual.\n- Números del último mes: 85 cuentas activas, 52 pagas (40 en Plan Básico y 12 en Plan Equipo) y 33 en prueba. Ingreso mensual recurrente (MRR): ARS 1.260.000. Churn mensual: 6 % de las cuentas pagas. Conversión de prueba a pago: 30 %.\n- Costos: fijos de ARS 2.800.000 por mes (infraestructura, herramientas y retiros parciales de los fundadores); variables de ARS 2.500 por cuenta paga por mes (mensajes de WhatsApp e infraestructura). CAC promedio estimado: ARS 60.000.\n- Adquisición actual: boca a boca e Instagram orgánico. Presupuesto de marketing: USD 500 por mes.\n- Objetivos para los próximos 6 meses: llegar a 200 cuentas pagas, bajar el churn al 3 % y prepararse para una ronda semilla. Más adelante, expandirse a Uruguay y Chile.\n- Tono de marca deseado: cercano, simple y profesional; hablar de vos."
+  },
+  "tareas": [
+    {
+      "id": "MKT-01",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Escribí tres publicaciones para Instagram que presenten los recordatorios automáticos por WhatsApp.",
+      "criterios": [
+        "Incluye exactamente tres publicaciones.",
+        "Cada publicación tiene texto y un llamado a la acción.",
+        "Las tres mencionan los recordatorios por WhatsApp.",
+        "Ningún texto supera los 2200 caracteres."
+      ]
+    },
+    {
+      "id": "MKT-02",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Redactá el texto de la sección principal (hero) de nuestra landing page.",
+      "criterios": [
+        "Incluye un titular de 12 palabras o menos.",
+        "Incluye un subtítulo que nombra al público (consultorios o centros de salud o estética).",
+        "Incluye el texto de un botón con llamado a la acción.",
+        "Menciona la prueba gratis de 14 días."
+      ]
+    },
+    {
+      "id": "MKT-03",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Armá un calendario de contenidos para redes sociales para las próximas cuatro semanas.",
+      "criterios": [
+        "Cubre cuatro semanas.",
+        "Tiene al menos dos publicaciones por semana.",
+        "Cada publicación indica red social, formato y tema.",
+        "Al menos una publicación por semana muestra una función del producto."
+      ]
+    },
+    {
+      "id": "MKT-04",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Escribí un email para anunciarles a nuestros clientes la nueva función de cobro de señas.",
+      "criterios": [
+        "Incluye un asunto de 60 caracteres o menos.",
+        "Explica en qué consiste la función.",
+        "Menciona Mercado Pago.",
+        "Incluye un llamado a la acción."
+      ]
+    },
+    {
+      "id": "MKT-05",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Nuestra marca suena muy técnica: queremos hablarles a los profesionales como lo haría un colega.",
+      "criterios": [
+        "Define al menos tres rasgos del tono.",
+        "Incluye al menos dos ejemplos de una misma frase antes y después del cambio.",
+        "Incluye una lista de palabras o expresiones a evitar."
+      ]
+    },
+    {
+      "id": "MKT-06",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Vamos a tener un stand en un congreso de odontología y no sabemos qué poner en el banner ni en el folleto.",
+      "criterios": [
+        "Incluye un texto para el banner de 15 palabras o menos.",
+        "Incluye un texto para el folleto con al menos tres beneficios.",
+        "Menciona a los odontólogos o a los consultorios odontológicos.",
+        "Incluye un llamado a la acción que invita a la prueba gratis."
+      ]
+    },
+    {
+      "id": "MKT-07",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing",
+        "bm"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Queremos explicar en la web por qué el Plan Equipo les conviene a los centros con varios profesionales.",
+      "criterios": [
+        "Compara el Plan Básico con el Plan Equipo.",
+        "Menciona el precio de los dos planes (ARS 18.000 y ARS 45.000).",
+        "Incluye al menos tres beneficios del Plan Equipo.",
+        "Incluye un llamado a la acción."
+      ]
+    },
+    {
+      "id": "MKT-08",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing",
+        "ac"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos que más profesionales conozcan Turnalia.",
+      "criterios": [
+        "Propone al menos tres acciones concretas.",
+        "Cada acción indica el canal.",
+        "Incluye al menos una métrica para medir los resultados.",
+        "Ninguna acción supone un gasto mensual mayor a USD 500."
+      ]
+    },
+    {
+      "id": "MKT-09",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing",
+        "ac"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos aparecer cuando alguien busca en Google «turnos online para consultorios».",
+      "criterios": [
+        "Propone al menos cinco palabras clave.",
+        "Incluye un título y una meta descripción para la página principal.",
+        "La meta descripción tiene 160 caracteres o menos.",
+        "Propone al menos dos temas de artículos para un blog."
+      ]
+    },
+    {
+      "id": "MKT-10",
+      "area": "marketing",
+      "areas_aceptables": [
+        "marketing",
+        "bm"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos dejar de hablarle solo a consultorios médicos y llegar también a centros de estética.",
+      "criterios": [
+        "Identifica al menos dos diferencias entre las necesidades de los centros de estética y las de los consultorios médicos.",
+        "Propone un mensaje principal para los centros de estética.",
+        "Propone al menos un cambio concreto en la web o en las redes."
+      ]
+    },
+    {
+      "id": "LEG-01",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Redactá los términos y condiciones de uso de nuestra app.",
+      "criterios": [
+        "Incluye una sección que describe el servicio.",
+        "Incluye las condiciones de pago y de cancelación de la suscripción.",
+        "Incluye una cláusula de limitación de responsabilidad.",
+        "Indica la ley aplicable y la jurisdicción (Argentina)."
+      ]
+    },
+    {
+      "id": "LEG-02",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Redactá la política de privacidad de Turnalia.",
+      "criterios": [
+        "Indica qué datos personales se recolectan, de los profesionales y de los pacientes.",
+        "Menciona la Ley 25.326.",
+        "Explica los derechos de acceso, rectificación y supresión y cómo ejercerlos.",
+        "Trata los datos de salud como datos sensibles."
+      ]
+    },
+    {
+      "id": "LEG-03",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Armá un checklist legal para cobrar señas con Mercado Pago dentro de la app.",
+      "criterios": [
+        "Tiene al menos cinco ítems.",
+        "Incluye al menos un ítem sobre facturación o impuestos.",
+        "Incluye al menos un ítem sobre defensa del consumidor (información del precio o devoluciones).",
+        "Cada ítem indica su prioridad o severidad."
+      ]
+    },
+    {
+      "id": "LEG-04",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Redactá el texto de consentimiento que aceptan los pacientes para recibir recordatorios por WhatsApp.",
+      "criterios": [
+        "Indica la finalidad (recordatorios de turnos).",
+        "Indica cómo dejar de recibir los mensajes.",
+        "Indica quién es el responsable de los datos.",
+        "Tiene 120 palabras o menos."
+      ]
+    },
+    {
+      "id": "LEG-05",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Un centro de estética nos pide un documento firmado que diga qué hacemos con los datos de sus pacientes.",
+      "criterios": [
+        "Identifica al centro como responsable y a Turnalia como encargada del tratamiento de los datos.",
+        "Incluye las medidas de seguridad.",
+        "Incluye una obligación de confidencialidad.",
+        "Indica qué pasa con los datos cuando termina el contrato."
+      ]
+    },
+    {
+      "id": "LEG-06",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Queremos usar el nombre Turnalia en Uruguay y Chile y no sabemos si alguien nos lo puede reclamar.",
+      "criterios": [
+        "Recomienda registrar la marca.",
+        "Nombra los organismos de registro de Argentina (INPI), Uruguay (DNPI) y Chile (INAPI).",
+        "Indica la clase de Niza que corresponde al software (9 o 42).",
+        "Propone hacer una búsqueda de antecedentes antes de registrar."
+      ]
+    },
+    {
+      "id": "LEG-07",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Vamos a sumar a una persona freelance para que nos ayude con el soporte y va a ver datos de pacientes.",
+      "criterios": [
+        "Incluye una obligación de confidencialidad.",
+        "Define qué información es confidencial e incluye los datos de los pacientes.",
+        "Indica cuánto dura la obligación después de terminar la relación.",
+        "Exige devolver o destruir la información al terminar."
+      ]
+    },
+    {
+      "id": "LEG-08",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal",
+        "cx"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Un paciente se quejó porque le llegó el recordatorio de un turno que no era suyo.",
+      "criterios": [
+        "Evalúa si se trata de un incidente de seguridad de datos personales.",
+        "Propone al menos tres pasos inmediatos.",
+        "Incluye un mensaje de respuesta para el paciente.",
+        "Menciona a la Agencia de Acceso a la Información Pública (AAIP) o la Ley 25.326."
+      ]
+    },
+    {
+      "id": "LEG-09",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal",
+        "bm"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos ofrecer un plan gratis con publicidad de terceros dentro de la app.",
+      "criterios": [
+        "Identifica al menos dos riesgos legales.",
+        "Indica que los datos de salud de los pacientes no se pueden usar para publicidad.",
+        "Propone al menos una condición para que sea viable.",
+        "Termina con una recomendación concreta (hacerlo, no hacerlo o hacerlo con condiciones)."
+      ]
+    },
+    {
+      "id": "LEG-10",
+      "area": "legal",
+      "areas_aceptables": [
+        "legal",
+        "cx",
+        "crm"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Un ex cliente nos pide que borremos todos sus datos y los de sus pacientes.",
+      "criterios": [
+        "Reconoce el derecho de supresión.",
+        "Indica el plazo de cinco días hábiles para responder.",
+        "Distingue qué datos se borran y cuáles se pueden conservar por obligación legal (por ejemplo, la facturación).",
+        "Incluye una respuesta para el ex cliente."
+      ]
+    },
+    {
+      "id": "CRM-01",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Definí los segmentos de clientes de nuestro CRM.",
+      "criterios": [
+        "Incluye al menos tres segmentos.",
+        "Cada segmento tiene un criterio medible.",
+        "Cada segmento tiene su canal de contacto.",
+        "Al menos un segmento agrupa a los clientes con riesgo de baja."
+      ]
+    },
+    {
+      "id": "CRM-02",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Diseñá una automatización de CRM para quienes se registran a la prueba gratis y no cargan ningún turno en 3 días.",
+      "criterios": [
+        "El disparador es haber pasado 3 días sin cargar turnos.",
+        "Incluye al menos dos mensajes, cada uno con canal y momento de envío.",
+        "Define una condición de salida.",
+        "Define una métrica de éxito."
+      ]
+    },
+    {
+      "id": "CRM-03",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Definí los campos que tenemos que guardar de cada cliente en el CRM.",
+      "criterios": [
+        "Incluye al menos ocho campos.",
+        "Cada campo indica su tipo de dato o formato.",
+        "Incluye el plan contratado y la fecha de alta.",
+        "Incluye el estado de la cuenta (prueba, paga o baja)."
+      ]
+    },
+    {
+      "id": "CRM-04",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm",
+        "ac"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Definí las etapas del pipeline del CRM para los centros con varios profesionales que nos contactan.",
+      "criterios": [
+        "Incluye al menos cuatro etapas.",
+        "Cada etapa tiene un criterio para pasar a la siguiente.",
+        "Incluye las etapas de ganado y perdido.",
+        "Propone un tiempo máximo para cada etapa."
+      ]
+    },
+    {
+      "id": "CRM-05",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm",
+        "cx"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Queremos saber qué clientes están por darse de baja antes de que lo hagan.",
+      "criterios": [
+        "Define al menos tres señales de riesgo medibles.",
+        "Propone un puntaje o un umbral para clasificar el riesgo.",
+        "Indica qué hacer con cada nivel de riesgo."
+      ]
+    },
+    {
+      "id": "CRM-06",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Tenemos los clientes en tres planillas distintas con datos repetidos y queremos ordenarlo.",
+      "criterios": [
+        "Propone un criterio para detectar duplicados (por ejemplo, email o CUIT).",
+        "Define un identificador único por cliente.",
+        "Propone las columnas de una única base de clientes."
+      ]
+    },
+    {
+      "id": "CRM-07",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm",
+        "marketing"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Queremos mandarles mensajes distintos a consultorios médicos, odontológicos y centros de estética.",
+      "criterios": [
+        "Define los tres grupos con su criterio.",
+        "Incluye un mensaje para cada grupo.",
+        "Indica el canal y la frecuencia de envío."
+      ]
+    },
+    {
+      "id": "CRM-08",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm",
+        "marketing"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos aprovechar mejor la información que tenemos de nuestros clientes.",
+      "criterios": [
+        "Propone al menos tres usos concretos de los datos.",
+        "Cada uso indica qué dato necesita y qué resultado espera.",
+        "No propone usar datos de salud de los pacientes con fines comerciales."
+      ]
+    },
+    {
+      "id": "CRM-09",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm",
+        "ac"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Muchos de los que piden una demo después no contestan más.",
+      "criterios": [
+        "Propone una secuencia de al menos tres contactos con sus plazos.",
+        "Indica el canal de cada contacto.",
+        "Define cuándo se da por perdido el contacto.",
+        "Incluye el texto del primer mensaje."
+      ]
+    },
+    {
+      "id": "CRM-10",
+      "area": "crm",
+      "areas_aceptables": [
+        "crm",
+        "cx",
+        "marketing"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos saludar y premiar a los clientes que cumplen un año con nosotros.",
+      "criterios": [
+        "El disparador es cumplir 12 meses desde el alta.",
+        "Propone un beneficio concreto.",
+        "Incluye el texto del mensaje.",
+        "Indica el canal de envío."
+      ]
+    },
+    {
+      "id": "BM-01",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Armá el lienzo del modelo de negocio (Business Model Canvas) de Turnalia.",
+      "criterios": [
+        "Completa los nueve bloques.",
+        "La propuesta de valor menciona los recordatorios automáticos o la reducción de ausencias.",
+        "Las fuentes de ingresos incluyen el Plan Básico y el Plan Equipo."
+      ]
+    },
+    {
+      "id": "BM-02",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Calculá el punto de equilibrio mensual de Turnalia.",
+      "criterios": [
+        "Usa los costos fijos (ARS 2.800.000) y variables (ARS 2.500 por cuenta) del contexto.",
+        "Muestra la fórmula o el cálculo.",
+        "Explicita la mezcla de planes o el ingreso promedio por cuenta que supone.",
+        "Indica cuántas cuentas pagas hacen falta."
+      ]
+    },
+    {
+      "id": "BM-03",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Definí los precios de un plan anual.",
+      "criterios": [
+        "Propone un precio anual para el Plan Básico y otro para el Plan Equipo.",
+        "Indica el descuento frente al pago mensual en porcentaje.",
+        "Justifica el descuento elegido."
+      ]
+    },
+    {
+      "id": "BM-04",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Calculá el LTV de nuestros clientes y la relación LTV/CAC.",
+      "criterios": [
+        "Muestra la fórmula del LTV.",
+        "Usa el churn mensual del 6 % del contexto.",
+        "Usa el CAC de ARS 60.000 del contexto.",
+        "Interpreta el resultado de la relación LTV/CAC."
+      ]
+    },
+    {
+      "id": "BM-05",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Necesito saber cuánto cobrar a las clínicas de más de 10 profesionales.",
+      "criterios": [
+        "Propone un precio concreto en pesos.",
+        "Define qué incluye ese plan.",
+        "Lo compara con el Plan Equipo.",
+        "Justifica el precio con al menos un criterio (valor, costos o competencia)."
+      ]
+    },
+    {
+      "id": "BM-06",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm",
+        "ac"
+      ],
+      "ambiguedad": "media",
+      "consigna": "No sabemos si nos conviene seguir regalando 14 días de prueba.",
+      "criterios": [
+        "Analiza al menos dos alternativas a la prueba actual.",
+        "Usa la conversión de prueba a pago del 30 % del contexto.",
+        "Termina con una recomendación concreta."
+      ]
+    },
+    {
+      "id": "BM-07",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Si subimos el Plan Básico a ARS 22.000, ¿cuántos clientes podemos perder sin ganar menos que hoy?",
+      "criterios": [
+        "Usa los 40 clientes del Plan Básico.",
+        "Calcula el ingreso actual del Plan Básico (ARS 720.000).",
+        "Concluye que se pueden perder hasta 7 clientes."
+      ]
+    },
+    {
+      "id": "BM-08",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm",
+        "marketing",
+        "cx"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos cobrar los recordatorios extra y contárselo a los clientes sin que se enojen.",
+      "criterios": [
+        "Propone un esquema de cobro concreto (precio por mensaje o por paquete).",
+        "Incluye un mensaje para comunicarlo a los clientes.",
+        "Propone al menos una medida para reducir el rechazo (por ejemplo, aviso previo o un cupo incluido)."
+      ]
+    },
+    {
+      "id": "BM-09",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm",
+        "ac",
+        "legal"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos empezar a vender en Uruguay.",
+      "criterios": [
+        "Identifica al menos tres cambios necesarios (por ejemplo, moneda y precios, facturación o canales).",
+        "Propone un primer paso concreto.",
+        "Define una métrica para decidir si seguir."
+      ]
+    },
+    {
+      "id": "BM-10",
+      "area": "bm",
+      "areas_aceptables": [
+        "bm",
+        "cx"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Los centros grandes nos piden funciones a medida y no sabemos si aceptarlas.",
+      "criterios": [
+        "Compara al menos dos opciones.",
+        "Considera el costo o el tiempo del equipo técnico.",
+        "Recomienda una política concreta."
+      ]
+    },
+    {
+      "id": "CX-01",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Armá el plan de onboarding para un consultorio que se registra hoy.",
+      "criterios": [
+        "Cubre al menos los primeros 14 días.",
+        "Incluye al menos cuatro pasos, cada uno con su día.",
+        "Define el resultado que indica que el cliente está activo (por ejemplo, el primer recordatorio enviado).",
+        "Indica el canal de cada contacto."
+      ]
+    },
+    {
+      "id": "CX-02",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Escribí las respuestas de soporte para las cinco preguntas más frecuentes de nuestros clientes.",
+      "criterios": [
+        "Incluye exactamente cinco preguntas con su respuesta.",
+        "Cada respuesta tiene 80 palabras o menos.",
+        "Al menos una pregunta es sobre los recordatorios por WhatsApp."
+      ]
+    },
+    {
+      "id": "CX-03",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Diseñá una encuesta NPS para nuestros clientes.",
+      "criterios": [
+        "Incluye la pregunta de recomendación con escala de 0 a 10.",
+        "Incluye al menos una pregunta abierta de seguimiento.",
+        "Indica cuándo enviarla.",
+        "Explica cómo se calcula el NPS."
+      ]
+    },
+    {
+      "id": "CX-04",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Redactá la respuesta a un cliente enojado porque ayer no se enviaron sus recordatorios.",
+      "criterios": [
+        "Pide disculpas.",
+        "Explica los próximos pasos.",
+        "Ofrece una compensación concreta.",
+        "Tiene 150 palabras o menos."
+      ]
+    },
+    {
+      "id": "CX-05",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Los clientes nuevos tardan semanas en cargar su agenda y muchos abandonan antes.",
+      "criterios": [
+        "Identifica al menos dos causas probables.",
+        "Propone al menos tres acciones.",
+        "Define una métrica (por ejemplo, días hasta el primer turno cargado)."
+      ]
+    },
+    {
+      "id": "CX-06",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx",
+        "crm"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Queremos saber por qué se van los clientes que se dan de baja.",
+      "criterios": [
+        "Propone una encuesta o entrevista de salida con al menos tres preguntas.",
+        "Indica en qué momento hacerla.",
+        "Propone cómo clasificar los motivos de baja."
+      ]
+    },
+    {
+      "id": "CX-07",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Muchos consultorios nos escriben por WhatsApp a cualquier hora y no damos abasto.",
+      "criterios": [
+        "Propone un horario de atención y tiempos de respuesta.",
+        "Propone al menos dos respuestas automáticas o recursos de autoayuda.",
+        "Define cómo priorizar las consultas urgentes."
+      ]
+    },
+    {
+      "id": "CX-08",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx",
+        "crm",
+        "marketing"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos que los usuarios que se registran vuelvan a usar la app.",
+      "criterios": [
+        "Propone al menos tres acciones.",
+        "Cada acción indica el momento (días desde el registro) y el canal.",
+        "Define una métrica de éxito."
+      ]
+    },
+    {
+      "id": "CX-09",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx",
+        "crm"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos bajar el churn del 6 % al 3 % en seis meses.",
+      "criterios": [
+        "Propone al menos tres iniciativas.",
+        "Cada iniciativa indica su impacto esperado o una métrica.",
+        "Incluye un cronograma por mes o por etapa."
+      ]
+    },
+    {
+      "id": "CX-10",
+      "area": "cx",
+      "areas_aceptables": [
+        "cx",
+        "marketing",
+        "ac"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos que nuestros clientes nos recomienden a otros profesionales.",
+      "criterios": [
+        "Propone un beneficio concreto para quien recomienda.",
+        "Propone un beneficio concreto para el recomendado.",
+        "Explica cómo se registra la recomendación.",
+        "Incluye el texto de la invitación."
+      ]
+    },
+    {
+      "id": "AC-01",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Armá el embudo de adquisición de clientes, desde que alguien nos conoce hasta que paga.",
+      "criterios": [
+        "Incluye al menos cuatro etapas.",
+        "Indica una métrica de conversión para cada etapa.",
+        "Propone al menos una acción para mejorar cada etapa."
+      ]
+    },
+    {
+      "id": "AC-02",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Escribí un mensaje de prospección en frío por LinkedIn para dueños de centros odontológicos.",
+      "criterios": [
+        "Tiene 300 caracteres o menos.",
+        "Menciona un problema concreto (por ejemplo, las ausencias a los turnos).",
+        "Incluye un llamado a la acción (demo o prueba).",
+        "Deja un espacio para personalizar el nombre."
+      ]
+    },
+    {
+      "id": "AC-03",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Proponé los canales de adquisición de clientes para los próximos tres meses, con USD 500 por mes.",
+      "criterios": [
+        "Propone al menos tres canales.",
+        "Asigna un presupuesto a cada canal y el total no supera USD 500 por mes.",
+        "Define un objetivo o una métrica para cada canal."
+      ]
+    },
+    {
+      "id": "AC-04",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac"
+      ],
+      "ambiguedad": "baja",
+      "consigna": "Diseñá un programa de alianzas con colegios y asociaciones de profesionales para conseguir clientes.",
+      "criterios": [
+        "Identifica al menos dos tipos de aliados.",
+        "Propone un beneficio para el aliado y otro para sus miembros.",
+        "Incluye los pasos para cerrar la primera alianza."
+      ]
+    },
+    {
+      "id": "AC-05",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Necesitamos conseguir los primeros 20 clientes en Córdoba.",
+      "criterios": [
+        "Propone al menos tres tácticas específicas para Córdoba.",
+        "Incluye una meta semanal o mensual.",
+        "Estima el costo o el esfuerzo de cada táctica."
+      ]
+    },
+    {
+      "id": "AC-06",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Cuando un centro nos pide una demo no sabemos bien cómo llevar la reunión para cerrar la venta.",
+      "criterios": [
+        "Estructura la reunión en al menos cuatro partes.",
+        "Incluye al menos tres preguntas para entender al cliente.",
+        "Incluye respuestas para al menos dos objeciones (por ejemplo, el precio).",
+        "Define el próximo paso al cerrar la reunión."
+      ]
+    },
+    {
+      "id": "AC-07",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac",
+        "marketing"
+      ],
+      "ambiguedad": "media",
+      "consigna": "Queremos saber qué canal nos trae los clientes más baratos.",
+      "criterios": [
+        "Define el CAC por canal y cómo se calcula.",
+        "Propone cómo atribuir cada registro a un canal (por ejemplo, UTM o una pregunta en el registro).",
+        "Propone un tablero o una tabla con al menos tres métricas."
+      ]
+    },
+    {
+      "id": "AC-08",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac",
+        "marketing",
+        "cx"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos llegar a 200 cuentas pagas en seis meses.",
+      "criterios": [
+        "Calcula cuántas cuentas pagas nuevas por mes hacen falta y muestra el cálculo.",
+        "Propone al menos tres acciones con su aporte estimado.",
+        "Incluye metas por mes."
+      ]
+    },
+    {
+      "id": "AC-09",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac",
+        "marketing"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "La gente entra a la web, mira y se va sin registrarse.",
+      "criterios": [
+        "Propone al menos tres hipótesis sobre por qué pasa.",
+        "Propone al menos tres cambios concretos.",
+        "Define cómo medir la tasa de registro."
+      ]
+    },
+    {
+      "id": "AC-10",
+      "area": "ac",
+      "areas_aceptables": [
+        "ac",
+        "bm"
+      ],
+      "ambiguedad": "alta",
+      "consigna": "Queremos empezar a venderles a cadenas de clínicas con muchas sedes.",
+      "criterios": [
+        "Propone una oferta específica para cadenas con varias sedes.",
+        "Propone un proceso de venta por etapas.",
+        "Propone un esquema o un rango de precio."
+      ]
+    }
+  ]
+}

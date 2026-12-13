@@ -21,6 +21,9 @@ cp .env.example .env   # y generar JWT_SECRET: python -c "import secrets; print(
 ```
 Usan `TEST_DATABASE_URL` (por defecto la base `app_test`); el esquema se recrea en cada corrida.
 
+## Evaluación (banco de tareas)
+Scripts para correr el banco y calcular C1–C3: ver [eval/README.md](eval/README.md).
+
 ## Endpoints
 | Método | Ruta | Descripción |
 |---|---|---|
@@ -30,6 +33,7 @@ Usan `TEST_DATABASE_URL` (por defecto la base `app_test`); el esquema se recrea 
 | GET | /auth/me | Usuario actual (Bearer) |
 | POST | /auth/logout | 204, no-op |
 | GET | /orchestrator | Orquestador y grafo del usuario (lo crea si no existe) con skills por nodo |
+| GET | /orchestrator/ai | `{provider, model}` con los que corren las ejecuciones |
 | PUT | /orchestrator/graph | `{nodes, edges}` → 200 grafo guardado (upsert de nodos, reemplaza aristas); 422 si es inválido, si supera 14 agentes o si tiene más de 2 niveles |
 | GET | /orchestrator/nodes/{node_id}/skills | Skills del nodo (404 si no existe) |
 | POST | /orchestrator/nodes/{node_id}/skills | `{name, content}` → 201 skill (máx. 200 KB) |

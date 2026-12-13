@@ -1,0 +1,76 @@
+{
+  "nombre": "Ejemplo de formato (no es el banco de la evaluación)",
+  "contexto": {
+    "org": "- Startup ficticia de ejemplo: app de suscripción de viandas saludables en CABA.\n- Etapa: pre-seed, 3 fundadores, 1.200 clientes activos."
+  },
+  "tareas": [
+    {
+      "id": "MKT-01",
+      "area": "marketing",
+      "areas_aceptables": ["marketing"],
+      "ambiguedad": "baja",
+      "consigna": "Escribí tres publicaciones de Instagram para lanzar el plan familiar.",
+      "criterios": [
+        "Incluye exactamente tres publicaciones",
+        "Cada publicación tiene un llamado a la acción",
+        "Menciona el plan familiar"
+      ]
+    },
+    {
+      "id": "LEG-01",
+      "area": "legal",
+      "areas_aceptables": ["legal"],
+      "ambiguedad": "baja",
+      "consigna": "Redactá la política de cancelación de la suscripción.",
+      "criterios": [
+        "Indica el plazo para cancelar",
+        "Explica qué pasa con los pagos ya realizados",
+        "Usa lenguaje claro para el cliente"
+      ]
+    },
+    {
+      "id": "CRM-01",
+      "area": "crm",
+      "areas_aceptables": ["crm"],
+      "ambiguedad": "media",
+      "consigna": "Proponé cómo segmentar a nuestros clientes para enviarles comunicaciones distintas.",
+      "criterios": [
+        "Propone al menos tres segmentos",
+        "Define un criterio medible para cada segmento"
+      ]
+    },
+    {
+      "id": "BM-01",
+      "area": "bm",
+      "areas_aceptables": ["bm"],
+      "ambiguedad": "media",
+      "consigna": "Analizá si conviene subir el precio del plan individual un 15 %.",
+      "criterios": [
+        "Considera el impacto en la cantidad de clientes",
+        "Llega a una recomendación concreta"
+      ]
+    },
+    {
+      "id": "CX-01",
+      "area": "cx",
+      "areas_aceptables": ["cx"],
+      "ambiguedad": "baja",
+      "consigna": "Escribí la respuesta a un cliente que recibió su vianda tarde por segunda vez.",
+      "criterios": [
+        "Pide disculpas",
+        "Ofrece una compensación concreta"
+      ]
+    },
+    {
+      "id": "AC-01",
+      "area": "ac",
+      "areas_aceptables": ["ac", "marketing"],
+      "ambiguedad": "alta",
+      "consigna": "Necesitamos conseguir más clientes en oficinas.",
+      "criterios": [
+        "Propone al menos dos canales de adquisición",
+        "Define una meta medible"
+      ]
+    }
+  ]
+}

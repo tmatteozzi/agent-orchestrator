@@ -17,9 +17,9 @@ AREA_LABELS: dict[str, str] = {
     "marketing": "Marketing",
     "legal": "Legal",
     "crm": "CRM",
-    "bm": "Business Model",
-    "cx": "Customer Success",
-    "ac": "Client Acquisition",
+    "bm": "Modelo de Negocio",
+    "cx": "Éxito del Cliente",
+    "ac": "Adquisición de Clientes",
 }
 
 # Role description per area id (same ids as the frontend's SUBDISCIPLINES).

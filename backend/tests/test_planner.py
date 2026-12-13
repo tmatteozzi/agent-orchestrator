@@ -16,7 +16,7 @@ def _mock(monkeypatch):
 
 
 TEAM = [
-    Candidate("bm", "bm", "Business Model"),
+    Candidate("bm", "bm", "Modelo de Negocio"),
     Candidate("mkt", "marketing", "Marketing"),
     Candidate("ig", "marketing", "Contenido para Instagram", lead="Marketing"),
     Candidate("mail", "marketing", "Email marketing", lead="Marketing"),
@@ -133,7 +133,7 @@ def team_graph(client, token):
         token,
         [
             root(),
-            node("bm", area="bm", title="Business Model"),
+            node("bm", area="bm", title="Modelo de Negocio"),
             node("mkt", area="marketing", title="Marketing"),
             node("ig", area="marketing", title="Contenido para Instagram"),
         ],
@@ -167,7 +167,7 @@ def test_model_plan_drives_run(client, model):
     })
     evs = events(run(client, t, message="Quiero lanzar con posts en Instagram"))
     assert evs[0]["nodes"] == [
-        {"id": "bm", "area": "bm", "title": "Business Model",
+        {"id": "bm", "area": "bm", "title": "Modelo de Negocio",
          "task": "Definí precio y propuesta de valor"},
         {"id": "ig", "area": "marketing", "title": "Contenido para Instagram",
          "task": "Armá 3 posts usando ese precio"},
@@ -183,7 +183,7 @@ def test_model_plan_drives_run(client, model):
     first, second = nodes[0][1][-1]["content"], nodes[1][1][-1]["content"]
     assert "Definí precio y propuesta de valor" in first and "compañeros" not in first
     assert "Armá 3 posts usando ese precio" in second
-    assert "## Business Model\nresultado de Business Model" in second  # chained result
+    assert "## Modelo de Negocio\nresultado de Modelo de Negocio" in second  # chained result
 
 
 def test_model_direct_reply_runs_no_node(client, model):

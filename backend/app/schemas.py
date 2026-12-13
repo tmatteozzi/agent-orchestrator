@@ -220,6 +220,11 @@ class RunPatchIn(BaseModel):
     intervention: bool
 
 
+class AiConfigOut(BaseModel):
+    provider: str
+    model: str
+
+
 # --- "Crear con IA" (orchestrator builder) ---
 
 

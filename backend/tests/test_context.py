@@ -29,7 +29,7 @@ def bm_graph(client, token):
         token,
         [
             root(),
-            node("bm", area="bm", title="Business Model"),
+            node("bm", area="bm", title="Modelo de Negocio"),
             node("m", area="marketing", title="Marketing"),
         ],
         [edge("e1", "orchestrator", "bm"), edge("e2", "orchestrator", "m")],
@@ -83,17 +83,17 @@ def test_run_writes_and_next_run_reads(client, monkeypatch):
     evs = events(run(client, t, node_ids=["bm"], message="Armá el business model",
                      chat_id=chat["id"]))
     assert evs[0]["context"] == []
-    assert evs[-2] == {"type": "context", "updated": [{"key": "bm", "title": "Business Model"}]}
+    assert evs[-2] == {"type": "context", "updated": [{"key": "bm", "title": "Modelo de Negocio"}]}
     [entry] = get(client, t).json()
     assert entry["key"] == "bm" and entry["source"] == "ai" and entry["chat_id"] == chat["id"]
     assert MOCK_RESULTS["bm"] in entry["content"] and "Armá el business model" in entry["content"]
 
-    # Next task, other node: it receives the Business Model in its prompt.
+    # Next task, other node: it receives the Modelo de Negocio in its prompt.
     save(client, t, "org", "Cafetería de especialidad")
     p = FakeProvider()
     monkeypatch.setattr("app.routers.orchestrator.get_provider", lambda: p)
     evs = events(run(client, t, node_ids=["m"], message="Campaña de lanzamiento"))
-    assert evs[0]["context"] == ["Perfil de la organización", "Business Model"]
+    assert evs[0]["context"] == ["Perfil de la organización", "Modelo de Negocio"]
     system = p.calls[0][0]
     assert "<contexto_organizacion>" in system
     assert MOCK_RESULTS["bm"] in system and "Cafetería de especialidad" in system
@@ -143,7 +143,7 @@ def test_real_curator_prompts(client, monkeypatch):
     p = Curator()
     monkeypatch.setattr("app.routers.orchestrator.get_provider", lambda: p)
     evs = events(run(client, t, node_ids=["bm"], message="pedido"))
-    assert evs[-2] == {"type": "context", "updated": [{"key": "bm", "title": "Business Model"}]}
+    assert evs[-2] == {"type": "context", "updated": [{"key": "bm", "title": "Modelo de Negocio"}]}
     area_call = next(m for s, m in p.calls if s == ctx.AREA_CURATOR_SYSTEM)
     assert "Viejo" in area_call[0]["content"] and "resultado" in area_call[0]["content"]
     assert [e["content"] for e in get(client, t).json()] == ["- Nuevo BM"]
@@ -160,7 +160,7 @@ def test_prompt_block():
     assert ctx.prompt_block({}) == ""
     assert ctx.prompt_block({"bm": "  "}) == ""
     block = ctx.prompt_block({"legal": "L", "bm": "B", "org": "O"}, own_area="legal")
-    assert block.index("O") < block.index('"Legal" propia') < block.index('"Business Model"')
+    assert block.index("O") < block.index('"Legal" propia') < block.index('"Modelo de Negocio"')
 
 
 def test_mock_merge_keeps_latest():

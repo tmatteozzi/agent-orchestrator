@@ -40,6 +40,7 @@ from app.models import (
     User,
 )
 from app.schemas import (
+    AiConfigOut,
     ContextIn,
     ContextOut,
     EdgeOut,
@@ -191,6 +192,12 @@ def _node(db: Session, user: User, node_id: str) -> FlowNode:
 @router.get("", response_model=OrchestratorOut)
 def get_orchestrator(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return _out(db, _get_or_create(db, user))
+
+
+@router.get("/ai", response_model=AiConfigOut)
+def get_ai_config(user: User = Depends(get_current_user)):
+    """Provider and model runs will use (the evaluation script checks it before running)."""
+    return AiConfigOut(provider=settings.AI_PROVIDER, model=configured_model())
 
 
 @router.put("/graph", response_model=OrchestratorOut)
